@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 
 // model import use collectio
 const Products = require("../models/product");
+const { name } = require("ejs");
 
 // get all products
 exports.getAllProducts = async (req, res) => {
@@ -219,3 +220,63 @@ exports.deleteProduct = async (req, res) => {
     });
   }
 };
+
+// ss
+
+exports.getAllProductss = async (req, res) => {
+  search = "pho";
+  const products = await Products.find({
+
+
+
+
+    
+   quantity: {
+    $in : [10,20,3]
+   }
+
+
+
+
+
+  });
+
+  if (products.length === 0) {
+    return res
+      .status(404)
+      .json({ message: "No products found matching your search" });
+  }
+
+  res.json(products);
+};
+
+
+
+// exports.getAllProductss = async (req, res) => {
+//   search = "pho";
+//   const products = await Products.find({
+//     $or: [
+//       {
+//         name: {
+//           $regex: new RegExp(search, "i"),
+//         },
+//       },
+//       {
+//         description: {
+//           $regex: new RegExp(search, "i"),
+//         },
+//       },
+//     ],
+//   });
+
+//   if (products.length === 0) {
+//     return res
+//       .status(404)
+//       .json({ message: "No products found matching your search" });
+//   }
+
+//   res.json(products);
+// };
+
+
+

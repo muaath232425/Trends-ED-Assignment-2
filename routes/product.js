@@ -12,6 +12,8 @@ const { updateProduct } = require("../controllers/productController");
 
 const { deleteProduct } = require("../controllers/productController");
 
+const { getAllProductss } = require("../controllers/productController");
+
 
 // get / limit / search / more
 router.get("/", getAllProducts); 
@@ -22,6 +24,8 @@ router.post("/", addProduct);
 router.put("/update/:id", updateProduct); // controller logic to update
 
 router.delete("/delete/:id", deleteProduct); // controller logic to delete
+
+router.get("/all", getAllProductss);
 
 // export router
 module.exports = router;
